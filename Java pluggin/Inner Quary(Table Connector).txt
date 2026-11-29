@@ -1,0 +1,64 @@
+
++---------------------+
+| Database            |
++---------------------+
+| abc_training_school |
+| crud                |
+| empdb               |
+| form                |
+| information_schema  |
+| my_pic_upload       |
+| mysql               |
+| mytest              |
+| performance_schema  |
+| phpmyadmin          |
+| ruwanpg             |
+| sdsd                |
+| sidewi              |
+| test                |
+| vegi_shop           |
++---------------------+
+15 rows in set (0.001 sec)
+
+MariaDB [(none)]> use ruwanpg;
+Database changed
+MariaDB [ruwanpg]> show tables;
++-------------------+
+| Tables_in_ruwanpg |
++-------------------+
+| emp               |
+| st                |
+| studentdb         |
+| sub               |
+| subject           |
++-------------------+
+5 rows in set (0.000 sec)
+
+MariaDB [ruwanpg]> select * from st;
++----+-------+-------+-----+
+| Id | fname | lname | age |
++----+-------+-------+-----+
+|  1 | Ruwan | Rox   |  20 |
++----+-------+-------+-----+
+1 row in set (0.000 sec)
+
+MariaDB [ruwanpg]> select * from sub;
++------+------+-------+------+
+| stid | sub1 | sub2  | sub3 |
++------+------+-------+------+
+|    1 | Math | Engli | ICT  |
++------+------+-------+------+
+1 row in set (0.000 sec)
+
+MariaDB [ruwanpg]> select a.Id,a.fname,a.lname,b.sub1,b.sub2,b.sub3 FROM sub b INNER JOIN st a ON a.id=b.stid;
++----+-------+-------+------+-------+------+
+| Id | fname | lname | sub1 | sub2  | sub3 |
++----+-------+-------+------+-------+------+
+|  1 | Ruwan | Rox   | Math | Engli | ICT  |
++----+-------+-------+------+-------+------+
+1 row in set (0.001 sec)
+
+select a.Id,a.fname,a.lname,b.sub1,b.sub2,b.sub3 //column
+FROM sub b //Second Table Name
+INNER JOIN st a //First table
+ON a.id=b.stid;//relation
